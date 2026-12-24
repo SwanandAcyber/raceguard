@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #090a0d;
+    color: #e4e4e7;
+    font-feature-settings: "tnum" on, "lnum" on;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f1116;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #252b38;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #343d4f;
+  }
+}
+
+.rg-panel {
+  background: linear-gradient(180deg, rgba(20, 23, 31, 0.96) 0%, rgba(15, 17, 22, 0.98) 100%);
+  border: 1px solid #252b38;
+  border-radius: 8px;
+}
+
+.rg-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(37, 43, 56, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 43, 56, 0.25) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

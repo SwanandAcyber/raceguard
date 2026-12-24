@@ -1,0 +1,33 @@
+from .entities import (
+    Role,
+    User,
+    Vehicle,
+    Component,
+    TelemetrySource,
+    SimulationSession,
+    TelemetryRecord,
+    ComponentHealthRecord,
+    FailurePrediction,
+    RulPrediction,
+    AnomalyRecord,
+    SecurityIncident,
+    AuditLog,
+    MaintenanceRecommendation,
+)
+
+__all__ = [
+    "Role",
+    "User",
+    "Vehicle",
+    "Component",
+    "TelemetrySource",
+    "SimulationSession",
+    "TelemetryRecord",
+    "ComponentHealthRecord",
+    "FailurePrediction",
+    "RulPrediction",
+    "AnomalyRecord",
+    "SecurityIncident",
+    "AuditLog",
+    "MaintenanceRecommendation",
+]

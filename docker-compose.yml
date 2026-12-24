@@ -1,0 +1,73 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: raceguard-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: raceguard
+      MYSQL_USER: raceguard
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-raceguard_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-raceguard_root_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: raceguard-mqtt
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: raceguard-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+    environment:
+      FLASK_ENV: production
+      DATABASE_URL: mysql+pymysql://raceguard:${MYSQL_PASSWORD:-raceguard_pass}@db:3306/raceguard
+      SECRET_KEY: ${SECRET_KEY:-raceguard-compose-secret-change-me-please-32}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-raceguard-compose-jwt-secret-change-me-32}
+      DEFAULT_SOURCE_API_KEY: ${DEFAULT_SOURCE_API_KEY:-rg-demo-api-key-change-me}
+      DEFAULT_SOURCE_HMAC_SECRET: ${DEFAULT_SOURCE_HMAC_SECRET:-rg-demo-hmac-secret-change-in-production-2026}
+      MQTT_ENABLED: "true"
+      MQTT_BROKER_HOST: mosquitto
+      MQTT_BROKER_PORT: "1883"
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE_URL: ${LLM_API_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: raceguard-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  mysql_data:

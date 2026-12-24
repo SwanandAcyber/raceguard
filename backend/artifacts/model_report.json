@@ -1,0 +1,747 @@
+{
+  "generated_at": "2026-12-19T16:04:54.147062Z",
+  "validation_status": "SYNTHETIC_DEMONSTRATION",
+  "disclaimer": "Metrics reflect performance on synthetically generated run-to-failure telemetry only.",
+  "dataset": {
+    "n_sessions": 75,
+    "steps_per_session": 90,
+    "total_rows": 6750,
+    "train_sessions": [
+      0,
+      51
+    ],
+    "val_sessions": [
+      52,
+      62
+    ],
+    "test_sessions": [
+      63,
+      74
+    ],
+    "train_rows": 4680,
+    "val_rows": 990,
+    "test_rows": 1080
+  },
+  "predictive": {
+    "best_overall_model": "random_forest",
+    "overall_comparison": {
+      "random_forest": {
+        "precision": 0.9819,
+        "recall": 0.9368,
+        "f1_score": 0.9588,
+        "roc_auc": 0.9987,
+        "confusion_matrix": [
+          [
+            903,
+            3
+          ],
+          [
+            11,
+            163
+          ]
+        ],
+        "positive_rate_test": 0.1611,
+        "top_features": [
+          {
+            "feature": "vibration_roll_mean",
+            "importance": 0.1366
+          },
+          {
+            "feature": "oil_press_roll_mean",
+            "importance": 0.1186
+          },
+          {
+            "feature": "vibration",
+            "importance": 0.0932
+          },
+          {
+            "feature": "batt_volt_roll_mean",
+            "importance": 0.0906
+          },
+          {
+            "feature": "hyd_press_roll_mean",
+            "importance": 0.0705
+          },
+          {
+            "feature": "oil_pressure",
+            "importance": 0.0689
+          },
+          {
+            "feature": "voltage_sag",
+            "importance": 0.0612
+          },
+          {
+            "feature": "hydraulic_margin",
+            "importance": 0.0538
+          },
+          {
+            "feature": "hydraulic_pressure",
+            "importance": 0.0519
+          },
+          {
+            "feature": "battery_voltage",
+            "importance": 0.0513
+          }
+        ]
+      },
+      "xgboost": {
+        "precision": 0.9745,
+        "recall": 0.8793,
+        "f1_score": 0.9245,
+        "roc_auc": 0.9979,
+        "confusion_matrix": [
+          [
+            902,
+            4
+          ],
+          [
+            21,
+            153
+          ]
+        ],
+        "positive_rate_test": 0.1611,
+        "top_features": [
+          {
+            "feature": "vibration_roll_mean",
+            "importance": 0.167
+          },
+          {
+            "feature": "oil_press_roll_mean",
+            "importance": 0.0903
+          },
+          {
+            "feature": "hyd_press_roll_mean",
+            "importance": 0.0807
+          },
+          {
+            "feature": "hydraulic_margin",
+            "importance": 0.0787
+          },
+          {
+            "feature": "batt_volt_roll_mean",
+            "importance": 0.0734
+          },
+          {
+            "feature": "oil_pressure",
+            "importance": 0.0601
+          },
+          {
+            "feature": "vibration",
+            "importance": 0.0517
+          },
+          {
+            "feature": "eng_temp_roll_mean",
+            "importance": 0.0503
+          },
+          {
+            "feature": "battery_voltage",
+            "importance": 0.0499
+          },
+          {
+            "feature": "brake_temp_roll_mean",
+            "importance": 0.0484
+          }
+        ]
+      },
+      "gradient_boosting": {
+        "precision": 0.9867,
+        "recall": 0.8506,
+        "f1_score": 0.9136,
+        "roc_auc": 0.9977,
+        "confusion_matrix": [
+          [
+            904,
+            2
+          ],
+          [
+            26,
+            148
+          ]
+        ],
+        "positive_rate_test": 0.1611,
+        "top_features": [
+          {
+            "feature": "oil_press_roll_mean",
+            "importance": 0.3614
+          },
+          {
+            "feature": "batt_volt_roll_mean",
+            "importance": 0.1801
+          },
+          {
+            "feature": "vibration_roll_mean",
+            "importance": 0.1402
+          },
+          {
+            "feature": "hyd_press_roll_mean",
+            "importance": 0.1363
+          },
+          {
+            "feature": "eng_temp_roll_mean",
+            "importance": 0.0352
+          },
+          {
+            "feature": "brake_temp_roll_mean",
+            "importance": 0.0322
+          },
+          {
+            "feature": "engine_temp",
+            "importance": 0.0173
+          },
+          {
+            "feature": "thermal_delta",
+            "importance": 0.0152
+          },
+          {
+            "feature": "operating_hours_ratio",
+            "importance": 0.0095
+          },
+          {
+            "feature": "operating_hours",
+            "importance": 0.009
+          }
+        ]
+      }
+    },
+    "subsystems": {
+      "cooling_system": {
+        "selected_model": "random_forest",
+        "metrics": {
+          "random_forest": {
+            "precision": 1.0,
+            "recall": 0.7708,
+            "f1_score": 0.8706,
+            "roc_auc": 0.9999,
+            "confusion_matrix": [
+              [
+                1032,
+                0
+              ],
+              [
+                11,
+                37
+              ]
+            ],
+            "positive_rate_test": 0.0444
+          },
+          "xgboost": {
+            "precision": 1.0,
+            "recall": 0.6875,
+            "f1_score": 0.8148,
+            "roc_auc": 0.9993,
+            "confusion_matrix": [
+              [
+                1032,
+                0
+              ],
+              [
+                15,
+                33
+              ]
+            ],
+            "positive_rate_test": 0.0444
+          },
+          "gradient_boosting": {
+            "precision": 1.0,
+            "recall": 0.6458,
+            "f1_score": 0.7848,
+            "roc_auc": 0.9272,
+            "confusion_matrix": [
+              [
+                1032,
+                0
+              ],
+              [
+                17,
+                31
+              ]
+            ],
+            "positive_rate_test": 0.0444
+          }
+        },
+        "top_features": [
+          {
+            "feature": "eng_temp_roll_mean",
+            "importance": 0.2813
+          },
+          {
+            "feature": "engine_temp",
+            "importance": 0.199
+          },
+          {
+            "feature": "coolant_temp",
+            "importance": 0.1502
+          },
+          {
+            "feature": "oil_press_roll_mean",
+            "importance": 0.1109
+          },
+          {
+            "feature": "oil_pressure",
+            "importance": 0.078
+          },
+          {
+            "feature": "vibration_roll_mean",
+            "importance": 0.0331
+          }
+        ]
+      },
+      "braking_system": {
+        "selected_model": "xgboost",
+        "metrics": {
+          "random_forest": {
+            "precision": 0.88,
+            "recall": 0.9565,
+            "f1_score": 0.9167,
+            "roc_auc": 0.9997,
+            "confusion_matrix": [
+              [
+                1054,
+                3
+              ],
+              [
+                1,
+                22
+              ]
+            ],
+            "positive_rate_test": 0.0213
+          },
+          "xgboost": {
+            "precision": 0.92,
+            "recall": 1.0,
+            "f1_score": 0.9583,
+            "roc_auc": 0.9998,
+            "confusion_matrix": [
+              [
+                1055,
+                2
+              ],
+              [
+                0,
+                23
+              ]
+            ],
+            "positive_rate_test": 0.0213
+          },
+          "gradient_boosting": {
+            "precision": 0.8846,
+            "recall": 1.0,
+            "f1_score": 0.9388,
+            "roc_auc": 0.9997,
+            "confusion_matrix": [
+              [
+                1054,
+                3
+              ],
+              [
+                0,
+                23
+              ]
+            ],
+            "positive_rate_test": 0.0213
+          }
+        },
+        "top_features": [
+          {
+            "feature": "brake_temp_roll_mean",
+            "importance": 0.2007
+          },
+          {
+            "feature": "vibration_roll_mean",
+            "importance": 0.1797
+          },
+          {
+            "feature": "brake_temp",
+            "importance": 0.1287
+          },
+          {
+            "feature": "vibration",
+            "importance": 0.1083
+          },
+          {
+            "feature": "coolant_temp",
+            "importance": 0.0934
+          },
+          {
+            "feature": "eng_temp_roll_mean",
+            "importance": 0.0525
+          }
+        ]
+      },
+      "engine_sensors": {
+        "selected_model": "xgboost",
+        "metrics": {
+          "random_forest": {
+            "precision": 0.9615,
+            "recall": 0.9615,
+            "f1_score": 0.9615,
+            "roc_auc": 1.0,
+            "confusion_matrix": [
+              [
+                1053,
+                1
+              ],
+              [
+                1,
+                25
+              ]
+            ],
+            "positive_rate_test": 0.0241
+          },
+          "xgboost": {
+            "precision": 1.0,
+            "recall": 0.9231,
+            "f1_score": 0.96,
+            "roc_auc": 1.0,
+            "confusion_matrix": [
+              [
+                1054,
+                0
+              ],
+              [
+                2,
+                24
+              ]
+            ],
+            "positive_rate_test": 0.0241
+          },
+          "gradient_boosting": {
+            "precision": 1.0,
+            "recall": 0.9231,
+            "f1_score": 0.96,
+            "roc_auc": 1.0,
+            "confusion_matrix": [
+              [
+                1054,
+                0
+              ],
+              [
+                2,
+                24
+              ]
+            ],
+            "positive_rate_test": 0.0241
+          }
+        },
+        "top_features": [
+          {
+            "feature": "vibration_roll_mean",
+            "importance": 0.4021
+          },
+          {
+            "feature": "vibration",
+            "importance": 0.3131
+          },
+          {
+            "feature": "oil_press_roll_mean",
+            "importance": 0.062
+          },
+          {
+            "feature": "engine_temp",
+            "importance": 0.0369
+          },
+          {
+            "feature": "vibration_per_rpm",
+            "importance": 0.0308
+          },
+          {
+            "feature": "eng_temp_roll_mean",
+            "importance": 0.0266
+          }
+        ]
+      },
+      "hydraulic_system": {
+        "selected_model": "xgboost",
+        "metrics": {
+          "random_forest": {
+            "precision": 0.9,
+            "recall": 0.6,
+            "f1_score": 0.72,
+            "roc_auc": 0.9987,
+            "confusion_matrix": [
+              [
+                1048,
+                2
+              ],
+              [
+                12,
+                18
+              ]
+            ],
+            "positive_rate_test": 0.0278
+          },
+          "xgboost": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1_score": 0.75,
+            "roc_auc": 0.9993,
+            "confusion_matrix": [
+              [
+                1050,
+                0
+              ],
+              [
+                12,
+                18
+              ]
+            ],
+            "positive_rate_test": 0.0278
+          },
+          "gradient_boosting": {
+            "precision": 0.6667,
+            "recall": 0.6,
+            "f1_score": 0.6316,
+            "roc_auc": 0.599,
+            "confusion_matrix": [
+              [
+                1041,
+                9
+              ],
+              [
+                12,
+                18
+              ]
+            ],
+            "positive_rate_test": 0.0278
+          }
+        },
+        "top_features": [
+          {
+            "feature": "hyd_press_roll_mean",
+            "importance": 0.3393
+          },
+          {
+            "feature": "hydraulic_margin",
+            "importance": 0.1961
+          },
+          {
+            "feature": "hydraulic_pressure",
+            "importance": 0.1042
+          },
+          {
+            "feature": "operating_hours_ratio",
+            "importance": 0.0424
+          },
+          {
+            "feature": "oil_press_roll_mean",
+            "importance": 0.0387
+          },
+          {
+            "feature": "battery_voltage",
+            "importance": 0.0366
+          }
+        ]
+      },
+      "electrical_system": {
+        "selected_model": "gradient_boosting",
+        "metrics": {
+          "random_forest": {
+            "precision": 0.94,
+            "recall": 1.0,
+            "f1_score": 0.9691,
+            "roc_auc": 0.9999,
+            "confusion_matrix": [
+              [
+                1030,
+                3
+              ],
+              [
+                0,
+                47
+              ]
+            ],
+            "positive_rate_test": 0.0435
+          },
+          "xgboost": {
+            "precision": 1.0,
+            "recall": 0.9787,
+            "f1_score": 0.9892,
+            "roc_auc": 1.0,
+            "confusion_matrix": [
+              [
+                1033,
+                0
+              ],
+              [
+                1,
+                46
+              ]
+            ],
+            "positive_rate_test": 0.0435
+          },
+          "gradient_boosting": {
+            "precision": 1.0,
+            "recall": 0.9574,
+            "f1_score": 0.9783,
+            "roc_auc": 0.9894,
+            "confusion_matrix": [
+              [
+                1033,
+                0
+              ],
+              [
+                2,
+                45
+              ]
+            ],
+            "positive_rate_test": 0.0435
+          }
+        },
+        "top_features": [
+          {
+            "feature": "batt_volt_roll_mean",
+            "importance": 0.9204
+          },
+          {
+            "feature": "operating_hours_ratio",
+            "importance": 0.0428
+          },
+          {
+            "feature": "operating_hours",
+            "importance": 0.0258
+          },
+          {
+            "feature": "hyd_press_roll_mean",
+            "importance": 0.008
+          },
+          {
+            "feature": "oil_pressure",
+            "importance": 0.0007
+          },
+          {
+            "feature": "eng_temp_roll_std",
+            "importance": 0.0007
+          }
+        ]
+      }
+    }
+  },
+  "rul": {
+    "best_overall_model": "xgboost",
+    "overall_comparison": {
+      "ridge_regression": {
+        "mae_hours": 3.871,
+        "rmse_hours": 5.101,
+        "r2_score": 0.8956
+      },
+      "random_forest": {
+        "mae_hours": 2.53,
+        "rmse_hours": 3.31,
+        "r2_score": 0.956
+      },
+      "xgboost": {
+        "mae_hours": 2.456,
+        "rmse_hours": 3.091,
+        "r2_score": 0.9617
+      },
+      "pytorch_lstm": {
+        "mae_hours": 2.305,
+        "rmse_hours": 2.788,
+        "r2_score": 0.9688
+      }
+    },
+    "lstm_seq_len": 12,
+    "lstm_residual_std_hours": 2.746,
+    "subsystems": {
+      "cooling_system": {
+        "ensemble": {
+          "mae_hours": 3.264,
+          "rmse_hours": 4.56,
+          "r2_score": 0.9133
+        },
+        "random_forest": {
+          "mae_hours": 3.352,
+          "rmse_hours": 4.84,
+          "r2_score": 0.9023
+        },
+        "xgboost": {
+          "mae_hours": 3.232,
+          "rmse_hours": 4.41,
+          "r2_score": 0.9189
+        },
+        "residual_std_hours": 4.509
+      },
+      "braking_system": {
+        "ensemble": {
+          "mae_hours": 2.186,
+          "rmse_hours": 2.719,
+          "r2_score": 0.9329
+        },
+        "random_forest": {
+          "mae_hours": 2.249,
+          "rmse_hours": 2.831,
+          "r2_score": 0.9272
+        },
+        "xgboost": {
+          "mae_hours": 2.205,
+          "rmse_hours": 2.716,
+          "r2_score": 0.933
+        },
+        "residual_std_hours": 2.695
+      },
+      "engine_sensors": {
+        "ensemble": {
+          "mae_hours": 2.364,
+          "rmse_hours": 2.865,
+          "r2_score": 0.9475
+        },
+        "random_forest": {
+          "mae_hours": 2.383,
+          "rmse_hours": 2.913,
+          "r2_score": 0.9457
+        },
+        "xgboost": {
+          "mae_hours": 2.398,
+          "rmse_hours": 2.893,
+          "r2_score": 0.9465
+        },
+        "residual_std_hours": 2.864
+      },
+      "hydraulic_system": {
+        "ensemble": {
+          "mae_hours": 2.202,
+          "rmse_hours": 2.675,
+          "r2_score": 0.9534
+        },
+        "random_forest": {
+          "mae_hours": 2.245,
+          "rmse_hours": 2.719,
+          "r2_score": 0.9519
+        },
+        "xgboost": {
+          "mae_hours": 2.235,
+          "rmse_hours": 2.725,
+          "r2_score": 0.9517
+        },
+        "residual_std_hours": 2.671
+      },
+      "electrical_system": {
+        "ensemble": {
+          "mae_hours": 2.754,
+          "rmse_hours": 3.326,
+          "r2_score": 0.9629
+        },
+        "random_forest": {
+          "mae_hours": 2.823,
+          "rmse_hours": 3.427,
+          "r2_score": 0.9606
+        },
+        "xgboost": {
+          "mae_hours": 2.789,
+          "rmse_hours": 3.363,
+          "r2_score": 0.962
+        },
+        "residual_std_hours": 3.326
+      }
+    }
+  },
+  "anomaly_detection": {
+    "model": "IsolationForest",
+    "training_normal_rows": 810,
+    "contamination": 0.04,
+    "test_normal_false_positive_rate": 0.0867,
+    "test_fault_detection_rate": 0.7874,
+    "score_mean_normal": -0.0742,
+    "score_mean_fault": 0.0389
+  }
+}
